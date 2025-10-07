@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フンク楽器 - 川越の楽器専門店</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons (Loading Spinner) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* カスタムTailwind設定とフォント設定 */
+        :root {
+            --color-primary: #4A4A4A; /* ダークチャコール */
+            --color-accent: #D97706; /* アンバー */
+            --color-light: #E5E5E5; /* ライトグレー */
+        }
+        
+        /* Interフォントを優先し、日本語フォントを指定 */
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            color: var(--color-primary);
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Inter', 'serif';
+            font-weight: 700;
+        }
+
+        /* カスタムユーティリティクラス */
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+        .bg-section { background-color: var(--color-light); }
+        
+        /* ローディングスピナーのアニメーション */
+        .spinner {
+            border-top-color: var(--color-accent);
+            border-left-color: var(--color-accent);
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        @-webkit-keyframes spin {
+            0% { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* 画像フェードイン効果 */
+        .image-fadeIn {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .image-loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- ヘッダー -->
+    <header class="fixed top-0 left-0 w-full bg-primary bg-opacity-95 z-50 shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-2xl font-bold text-white tracking-wider">フンク楽器</a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#concept" class="text-white hover:text-accent transition duration-300">コンセプト</a>
+                    <a href="#menu" class="text-white hover:text-accent transition duration-300">おすすめ</a>
+                    <a href="#gallery" class="text-white hover:text-accent transition duration-300">ギャラリー</a>
+                    <a href="#faq" class="text-white hover:text-accent transition duration-300">Q&A</a>
+                    <a href="#access" class="text-white hover:text-accent transition duration-300">店舗情報</a>
+                </nav>
+                <!-- Mobile Menu Button (Placeholder) -->
+                <button class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- ヒーローセクション -->
+        <section id="hero" class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+            <!-- 画像コンテナとローディングスピナー -->
+            <div id="hero-img-container" class="absolute inset-0 z-0 flex items-center justify-center bg-gray-900">
+                <div id="hero-loading" class="spinner w-12 h-12 border-4 border-gray-500 rounded-full border-b-transparent"></div>
+                <img id="hero-img" class="absolute inset-0 w-full h-full object-cover image-fadeIn" alt="ヒーロー背景画像">
+            </div>
+            
+            <div class="absolute inset-0 bg-black opacity-40 z-10"></div>
+            
+            <div class="z-20 text-center px-4">
+                <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 drop-shadow-lg leading-tight">フンク楽器</h1>
+                <p class="text-xl sm:text-3xl font-light tracking-wide text-accent drop-shadow-md">川越の街に響く、あなたのための旋律(メロディ)を。</p>
+                <a href="#menu" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                    おすすめ商品を見る
+                </a>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-20 sm:py-24 bg-section">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent inline-block pb-1">コンセプト</h2>
+                <div class="flex flex-wrap lg:flex-nowrap items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <h3 class="text-3xl font-semibold mb-6 text-primary">川越の「響き」を、あなたの手に。</h3>
+                        <p class="text-lg leading-relaxed text-gray-700">
+                            フンク楽器は、**川越の歴史と音楽が交差する場所**です。
+                            蔵造りの街並みが時を刻むこの地で、私たちは楽器を通じた「響き（フンク）」との出会いを大切にしています。
+                            初めて楽器に触れる方から、長年の愛機を探すプロフェッショナルまで、誰もが安心して相談できる環境を提供。
+                            単なる物販ではなく、音楽のある豊かな生活、そして楽器との生涯にわたる関係をサポートする、**街の音楽の拠り所**となることを目指しています。
+                        </p>
+                    </div>
+                    <!-- 画像コンテナ -->
+                    <div class="lg:w-1/2 rounded-xl shadow-2xl overflow-hidden aspect-video relative flex items-center justify-center bg-gray-200">
+                        <div id="concept-loading" class="spinner w-10 h-10 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                        <img id="concept-img" class="w-full h-full object-cover image-fadeIn" alt="コンセプトイメージ">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- おすすめ商品セクション -->
+        <section id="menu" class="py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent inline-block pb-1">おすすめ商品</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 商品カード 1 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transition duration-300 hover:shadow-2xl">
+                        <div class="aspect-square relative flex items-center justify-center bg-gray-200">
+                            <div id="item1-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                            <img id="item1-img" class="w-full h-full object-cover image-fadeIn" alt="商品画像1">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-primary mb-2">「川越蔵造り」モデル ギター</h3>
+                            <p class="text-gray-600">蔵造りの街並みをイメージした、深みのある木目と渋い色彩が特徴の限定アコースティックギター。心地よい響きで、川越の情景を奏でます。</p>
+                            <span class="mt-4 inline-block text-accent font-bold">限定生産</span>
+                        </div>
+                    </div>
+                    <!-- 商品カード 2 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transition duration-300 hover:shadow-2xl">
+                        <div class="aspect-square relative flex items-center justify-center bg-gray-200">
+                            <div id="item2-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                            <img id="item2-img" class="w-full h-full object-cover image-fadeIn" alt="商品画像2">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-primary mb-2">初心者のための安心フルートセット</h3>
+                            <p class="text-gray-600">経験豊富なスタッフが厳選した、高品質ながら手頃な価格の初心者向けフルート。レッスンチケット付きで、音楽の第一歩をサポートします。</p>
+                            <span class="mt-4 inline-block text-accent font-bold">レッスン付</span>
+                        </div>
+                    </div>
+                    <!-- 商品カード 3 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transition duration-300 hover:shadow-2xl">
+                        <div class="aspect-square relative flex items-center justify-center bg-gray-200">
+                            <div id="item3-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                            <img id="item3-img" class="w-full h-full object-cover image-fadeIn" alt="商品画像3">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-primary mb-2">ヴィンテージ・サックス・リペアサービス</h3>
+                            <p class="text-gray-600">熟練の技術者が行う、ヴィンテージサックス専門のリペア。蘇った楽器は、深い歴史と魂の音色を取り戻します。</p>
+                            <span class="mt-4 inline-block text-accent font-bold">専門技術</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-20 sm:py-24 bg-section">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent inline-block pb-1">ギャラリー</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <!-- ギャラリー画像 1 -->
+                    <div class="rounded-xl shadow-lg overflow-hidden aspect-square relative flex items-center justify-center bg-gray-200">
+                        <div id="gal1-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                        <img id="gal1-img" class="w-full h-full object-cover image-fadeIn" alt="ギャラリー画像1">
+                    </div>
+                    <!-- ギャラリー画像 2 -->
+                    <div class="rounded-xl shadow-lg overflow-hidden aspect-square relative flex items-center justify-center bg-gray-200">
+                        <div id="gal2-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                        <img id="gal2-img" class="w-full h-full object-cover image-fadeIn" alt="ギャラリー画像2">
+                    </div>
+                    <!-- ギャラリー画像 3 -->
+                    <div class="rounded-xl shadow-lg overflow-hidden aspect-square relative flex items-center justify-center bg-gray-200">
+                        <div id="gal3-loading" class="spinner w-8 h-8 border-4 border-gray-500 rounded-full border-b-transparent absolute"></div>
+                        <img id="gal3-img" class="w-full h-full object-cover image-fadeIn" alt="ギャラリー画像3">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQセクション -->
+        <section id="faq" class="py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent inline-block pb-1">よくある質問 (FAQ)</h2>
+                
+                <div class="space-y-4">
+                    <!-- Q&A 1 -->
+                    <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                        <h4 class="font-semibold text-xl text-primary mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-accent mr-3"></i> 
+                            楽器の初心者ですが、どのような楽器を選べば良いですか？
+                        </h4>
+                        <p class="text-gray-700 pl-6 border-l-4 border-accent">
+                            お客様の興味や予算、演奏したいジャンルを伺い、専門スタッフがマンツーマンで最適な楽器選びをサポートします。お気軽にご相談ください。
+                        </p>
+                    </div>
+                    <!-- Q&A 2 -->
+                    <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                        <h4 class="font-semibold text-xl text-primary mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-accent mr-3"></i> 
+                            楽器の修理や調整はお願いできますか？
+                        </h4>
+                        <p class="text-gray-700 pl-6 border-l-4 border-accent">
+                            はい、ギター、管楽器、鍵盤楽器など、幅広い楽器の修理・メンテナンスを受け付けています。他店購入品でも歓迎です。
+                        </p>
+                    </div>
+                    <!-- Q&A 3 -->
+                    <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                        <h4 class="font-semibold text-xl text-primary mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-accent mr-3"></i> 
+                            駐車場はありますか？
+                        </h4>
+                        <p class="text-gray-700 pl-6 border-l-4 border-accent">
+                            申し訳ございませんが、専用駐車場はございません。近隣のコインパーキングをご利用ください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="access" class="py-20 sm:py-24 bg-section">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12 border-b-4 border-accent inline-block pb-1">店舗情報・アクセス</h2>
+                <div class="flex flex-wrap lg:flex-nowrap gap-12">
+                    <div class="lg:w-1/2">
+                        <p class="text-lg text-gray-700 mb-6">川越の歴史的な街並みの中にございます。お気軽にお立ち寄りください。</p>
+                        <ul class="space-y-4 text-lg">
+                            <li><strong class="text-primary w-24 inline-block"><i class="fas fa-map-marker-alt text-accent mr-2"></i> 住所:</strong> 埼玉県川越市元町2丁目1-1</li>
+                            <li><strong class="text-primary w-24 inline-block"><i class="fas fa-clock text-accent mr-2"></i> 営業時間:</strong> 10:00 - 19:00</li>
+                            <li><strong class="text-primary w-24 inline-block"><i class="fas fa-calendar-times text-accent mr-2"></i> 定休日:</strong> 水曜日</li>
+                            <li><strong class="text-primary w-24 inline-block"><i class="fas fa-phone text-accent mr-2"></i> 電話番号:</strong> 049-123-4567</li>
+                        </ul>
+                    </div>
+                    <!-- Google Maps 埋め込み (プレースホルダー) -->
+                    <div class="lg:w-1/2 rounded-xl shadow-2xl overflow-hidden aspect-video w-full h-80 lg:h-auto">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3233.1950000000007!2d139.48200000000003!3d35.92300000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018318218123456%3A0x123456789abcdef0!2z5Z-O5L2S57-S6LC3!5e0!3m2!1sja!2sjp!4v1625000000000!5m2!1sja!2sjp" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="フンク楽器の地図"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-primary text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2024 フンク楽器. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // AI画像生成のための定数
+        const apiKey = ""; // APIキーはCanvasによって自動的に提供されます
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+        // 画像生成のためのプロンプトと対応するHTML要素ID
+        const imageTasks = [
+            {
+                prompt: "A vibrant music shop interior, soft light highlighting a selection of classic acoustic guitars, reflecting the historic, warm atmosphere of Kawagoe, Japan. Cinematic, high detail.",
+                imgId: "hero-img",
+                loadingId: "hero-loading",
+                width: 1200, height: 675
+            },
+            {
+                prompt: "A subtle blend of traditional Japanese 'Kurazukuri' architecture (old warehouse style) and modern music instruments (violins and brass) displayed in a sophisticated, dimly lit room. Photography.",
+                imgId: "concept-img",
+                loadingId: "concept-loading",
+                width: 800, height: 450
+            },
+            {
+                prompt: "Close-up of a high-quality acoustic guitar with a deep, dark wooden body, designed to resemble the 'Kurazukuri' warehouse style of Kawagoe. Elegant studio photography.",
+                imgId: "item1-img",
+                loadingId: "item1-loading",
+                width: 500, height: 500
+            },
+            {
+                prompt: "A silver, shining beginner's flute resting on a velvet cloth next to a music score and a small welcome card. Bright, clean, product photography style.",
+                imgId: "item2-img",
+                loadingId: "item2-loading",
+                width: 500, height: 500
+            },
+            {
+                prompt: "A macro shot focusing on the hands of a skilled craftsman carefully cleaning and adjusting the vintage brass mechanism of an antique saxophone. Workshop atmosphere, high contrast.",
+                imgId: "item3-img",
+                loadingId: "item3-loading",
+                width: 500, height: 500
+            },
+            {
+                prompt: "Warm interior view of a professional musical instrument store. Sunlight filters through the window, illuminating wooden shelves filled with string and wind instruments. Soft focus, welcoming.",
+                imgId: "gal1-img",
+                loadingId: "gal1-loading",
+                width: 500, height: 500
+            },
+            {
+                prompt: "A modern, sophisticated musical instrument store facade blending seamlessly with the traditional 'Kurazukuri' (old warehouse) streetscape of Kawagoe, Japan. Golden hour, clear focus.",
+                imgId: "gal2-img",
+                loadingId: "gal2-loading",
+                width: 500, height: 500
+            },
+            {
+                prompt: "The focused, close-up hands of a repair technician working on the fretboard of a guitar, with tools and components scattered around. Deep concentration, professional lighting.",
+                imgId: "gal3-img",
+                loadingId: "gal3-loading",
+                width: 500, height: 500
+            }
+        ];
+
+        /**
+         * 指定されたプロンプトで画像を生成し、HTML要素に表示する
+         * @param {string} prompt 画像生成プロンプト
+         * @param {string} imgId 画像を表示するimgタグのID
+         * @param {string} loadingId ローディングスピナーのdivタグのID
+         * @param {number} width 画像の幅
+         * @param {number} height 画像の高さ
+         */
+        async function generateImage(prompt, imgId, loadingId, width, height) {
+            const loadingElement = document.getElementById(loadingId);
+            const imgElement = document.getElementById(imgId);
+
+            // 1. ローディング表示
+            if (loadingElement) loadingElement.style.display = 'block';
+            if (imgElement) imgElement.classList.remove('image-loaded');
+
+            const payload = { 
+                instances: [{ prompt: prompt }], 
+                parameters: { 
+                    sampleCount: 1,
+                    aspectRatio: `${width}:${height}`,
+                    outputMimeType: "image/png"
+                } 
+            };
+            
+            let retryCount = 0;
+            const maxRetries = 5;
+
+            while (retryCount < maxRetries) {
+                try {
+                    console.log(`[${imgId}] Generating image... Attempt ${retryCount + 1}`);
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errorBody = await response.json();
+                        throw new Error(`API response error: ${response.statusText} - ${errorBody.error?.message || 'Unknown error'}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+                    if (!base64Data) {
+                        throw new Error("Image data not found in response.");
+                    }
+                    
+                    // 2. 画像の表示
+                    const imageUrl = `data:image/png;base64,${base64Data}`;
+                    if (imgElement) {
+                        imgElement.src = imageUrl;
+                        imgElement.onload = () => {
+                            // 3. ローディング非表示とフェードイン
+                            if (loadingElement) loadingElement.style.display = 'none';
+                            imgElement.classList.add('image-loaded');
+                        };
+                    }
+
+                    console.log(`[${imgId}] Image loaded successfully.`);
+                    return; // 成功したらループを抜ける
+                } catch (error) {
+                    console.error(`[${imgId}] Error generating image:`, error);
+                    retryCount++;
+                    if (retryCount < maxRetries) {
+                        const delay = Math.pow(2, retryCount) * 1000 + Math.random() * 1000; // Exponential backoff
+                        console.log(`[${imgId}] Retrying in ${delay / 1000}s...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        // 最終的に失敗した場合、エラー表示
+                        if (loadingElement) loadingElement.style.display = 'none';
+                        if (imgElement) imgElement.alt = `画像生成失敗: ${error.message}`;
+                        console.error(`[${imgId}] Max retries reached. Failed to generate image.`);
+                        return;
+                    }
+                }
+            }
+        }
+
+        /**
+         * 全ての画像を順番に（逐次）生成する
+         */
+        async function loadAllImages() {
+            console.log("Starting sequential image generation (8 images)...");
+            
+            // imageTasks配列を順番に処理
+            for (const task of imageTasks) {
+                await generateImage(task.prompt, task.imgId, task.loadingId, task.width, task.height);
+                // 各画像生成・表示の間に短い待機時間を設けても良い (例: await new Promise(r => setTimeout(r, 500));)
+            }
+            console.log("All images have been generated sequentially.");
+        }
+
+        // ページロード完了後に画像生成を開始
+        window.onload = loadAllImages;
+
+        // ナビゲーションをスムーズスクロールにする
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
